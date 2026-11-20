@@ -1,6 +1,7 @@
 import fxnctionHero from '../../images/fxnction/hero-product.png';
 import sdzoodesktopmain from '../../images/sdzoodesktopmain.jpg';
 import dpelPreview from '../../images/dpel/preview.png';
+import designSystemMain from '../../images/future-motion-design-system/design-system-main.png';
 
 /**
  * Homepage / work listings.
@@ -14,7 +15,7 @@ export const homeProjects = [
     blurb:
       'Built a shared design component library for Future Motion based on the legacy codebase that designers, developers, and AI agents can build with',
     meta: 'Web + Mobile | Figma, Storybook, React, CSS, Cursor, Claude | 2026 - ongoing',
-    video: '/videos/design-system.mp4',
+    img: designSystemMain,
     to: '/projects/future-motion-design-system',
     layout: 'full',
   },

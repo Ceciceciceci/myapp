@@ -227,16 +227,20 @@ const MediaFrame = styled.div`
   order: 1;
   border-radius: 10px;
   overflow: hidden;
+  cursor: pointer;
   background: ${({ theme }) => theme.colors.placeholder};
-  aspect-ratio: ${({ $layout }) => ($layout === 'full' ? '21 / 9' : '4 / 3')};
+  /* Full-width DS collage is ~1268×590; keep that ratio so cover doesn't soften it */
+  aspect-ratio: ${({ $layout }) =>
+    $layout === 'full' ? '1268 / 590' : '4 / 3'};
   border: 1px solid ${({ theme }) => theme.colors.border};
 
   @media (max-width: 800px) {
     aspect-ratio: ${({ $layout }) =>
-      $layout === 'full' ? '16 / 9' : '16 / 10'};
+      $layout === 'full' ? '1268 / 590' : '16 / 10'};
   }
 
-  /* Absolute fill so iOS Safari respects object-fit on video */
+  /* Absolute fill so iOS Safari respects object-fit on video.
+     Only target the media slot — not the spinner. */
   > div {
     position: absolute !important;
     inset: 0;
@@ -246,7 +250,7 @@ const MediaFrame = styled.div`
     background: ${({ theme }) => theme.colors.placeholder};
   }
 
-  > div > div {
+  [data-media-slot] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -261,7 +265,7 @@ const MediaFrame = styled.div`
     height: 100%;
     display: block;
     object-fit: cover;
-    object-position: top center;
+    object-position: center center;
     transform: ${({ $hovered }) => ($hovered ? 'scale(1.03)' : 'scale(1)')};
     transition: transform 0.45s ease;
   }
@@ -271,12 +275,14 @@ const MediaLink = styled(Link)`
   display: block;
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
 `;
 
 const MediaExternal = styled.a`
   display: block;
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
 `;
 
 function WorkMedia({ project, hovered, setHovered }) {
@@ -286,10 +292,11 @@ function WorkMedia({ project, hovered, setHovered }) {
       {project.video ? (
         <LoadableVideo
           src={project.video}
-          autoPlay
+          playing={hovered}
           muted
           loop
           playsInline
+          preload="metadata"
           aria-label={project.title}
           fill
         />
@@ -300,8 +307,8 @@ function WorkMedia({ project, hovered, setHovered }) {
   );
 
   const handlers = {
-    onMouseEnter: () => setHovered(true),
-    onMouseLeave: () => setHovered(false),
+    onPointerEnter: () => setHovered(true),
+    onPointerLeave: () => setHovered(false),
   };
 
   if (project.to) {

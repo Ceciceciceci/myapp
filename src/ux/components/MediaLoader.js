@@ -144,7 +144,7 @@ export function LoadableImage({
       $minHeight={fill ? '100%' : minHeight}
     >
       {!ready ? <MediaSpinner /> : null}
-      <MediaSlot $ready={ready} $fill={fill}>
+      <MediaSlot data-media-slot $ready={ready} $fill={fill}>
         <img
           ref={imgRef}
           src={src}
@@ -168,35 +168,43 @@ export function LoadableVideo({
   'aria-label': ariaLabel,
   preload = 'metadata',
   autoPlay = false,
+  playing = null,
   ...rest
 }) {
   const [ready, setReady] = useMediaReady(src);
   const [wrapRef, near] = useNearViewport();
   const videoRef = useRef(null);
   const activeSrc = near ? src : undefined;
-  const activePreload = near && autoPlay ? 'auto' : preload;
+  const shouldAutoPlay = autoPlay && playing !== false;
+  const shouldPlay = playing == null ? shouldAutoPlay : Boolean(playing);
+  const activePreload = near && (shouldPlay || shouldAutoPlay) ? 'auto' : preload;
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !activeSrc || !autoPlay) return undefined;
+    if (!video || !activeSrc) return undefined;
 
-    const tryPlay = () => {
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Autoplay can be blocked until more data buffers; ignore.
-        });
-      }
-    };
+    if (shouldPlay) {
+      const tryPlay = () => {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // Autoplay / hover-play can be blocked until more data buffers.
+          });
+        }
+      };
 
-    tryPlay();
-    video.addEventListener('canplay', tryPlay);
-    video.addEventListener('loadeddata', tryPlay);
-    return () => {
-      video.removeEventListener('canplay', tryPlay);
-      video.removeEventListener('loadeddata', tryPlay);
-    };
-  }, [activeSrc, autoPlay]);
+      tryPlay();
+      video.addEventListener('canplay', tryPlay);
+      video.addEventListener('loadeddata', tryPlay);
+      return () => {
+        video.removeEventListener('canplay', tryPlay);
+        video.removeEventListener('loadeddata', tryPlay);
+      };
+    }
+
+    video.pause();
+    return undefined;
+  }, [activeSrc, shouldPlay]);
 
   return (
     <Wrap
@@ -207,15 +215,25 @@ export function LoadableVideo({
       $minHeight={fill ? '100%' : minHeight}
     >
       {!ready ? <MediaSpinner /> : null}
-      <MediaSlot $ready={ready} $fill={fill}>
+      <MediaSlot data-media-slot $ready={ready} $fill={fill}>
         {activeSrc ? (
           <video
             ref={videoRef}
             src={activeSrc}
             aria-label={ariaLabel}
             preload={activePreload}
-            autoPlay={autoPlay}
-            onLoadedData={() => setReady(true)}
+            autoPlay={shouldAutoPlay}
+            onLoadedData={(event) => {
+              setReady(true);
+              if (!shouldPlay) {
+                event.currentTarget.pause();
+                try {
+                  event.currentTarget.currentTime = 0;
+                } catch (err) {
+                  // Some browsers block seeking before enough data is ready.
+                }
+              }
+            }}
             onCanPlay={() => setReady(true)}
             onError={() => setReady(true)}
             {...rest}

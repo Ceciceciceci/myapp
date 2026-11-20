@@ -1,17 +1,17 @@
 {
   "files": {
     "main.css": "/static/css/main.f202acaf.chunk.css",
-    "main.js": "/static/js/main.46e23be6.chunk.js",
-    "main.js.map": "/static/js/main.46e23be6.chunk.js.map",
+    "main.js": "/static/js/main.891211cb.chunk.js",
+    "main.js.map": "/static/js/main.891211cb.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.b2cc3228.js",
     "runtime-main.js.map": "/static/js/runtime-main.b2cc3228.js.map",
-    "static/js/2.652c5a8d.chunk.js": "/static/js/2.652c5a8d.chunk.js",
-    "static/js/2.652c5a8d.chunk.js.map": "/static/js/2.652c5a8d.chunk.js.map",
+    "static/js/2.dac076e0.chunk.js": "/static/js/2.dac076e0.chunk.js",
+    "static/js/2.dac076e0.chunk.js.map": "/static/js/2.dac076e0.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.9dc2efdb805e714e9e97a1f464d9e55e.js": "/precache-manifest.9dc2efdb805e714e9e97a1f464d9e55e.js",
+    "precache-manifest.2ce3916f9ac702dfdc7a22fc52f36043.js": "/precache-manifest.2ce3916f9ac702dfdc7a22fc52f36043.js",
     "service-worker.js": "/service-worker.js",
     "static/css/main.f202acaf.chunk.css.map": "/static/css/main.f202acaf.chunk.css.map",
-    "static/js/2.652c5a8d.chunk.js.LICENSE.txt": "/static/js/2.652c5a8d.chunk.js.LICENSE.txt",
+    "static/js/2.dac076e0.chunk.js.LICENSE.txt": "/static/js/2.dac076e0.chunk.js.LICENSE.txt",
     "static/media/A.jpg": "/static/media/A.f767d1bf.jpg",
     "static/media/AA.jpg": "/static/media/AA.86d2eeb6.jpg",
     "static/media/AAA.png": "/static/media/AAA.7b781d5a.png",
@@ -86,6 +86,7 @@
     "static/media/character-portraits.png": "/static/media/character-portraits.0aea5bf5.png",
     "static/media/corps-team.png": "/static/media/corps-team.5ae28e7c.png",
     "static/media/crayon.png": "/static/media/crayon.f972274a.png",
+    "static/media/custom-shaping-app.png": "/static/media/custom-shaping-app.a74ae8b8.png",
     "static/media/daily-life-stickersheet.png": "/static/media/daily-life-stickersheet.ecc75eb3.png",
     "static/media/data-table.png": "/static/media/data-table.0e64c2ca.png",
     "static/media/denji.png": "/static/media/denji.3065f19f.png",
@@ -94,6 +95,7 @@
     "static/media/design-system-6.png": "/static/media/design-system-6.fd12be1f.png",
     "static/media/design-system-7.png": "/static/media/design-system-7.ea11b0b1.png",
     "static/media/design-system-8.png": "/static/media/design-system-8.25009d9b.png",
+    "static/media/design-system-main.png": "/static/media/design-system-main.b8d066a4.png",
     "static/media/desktop-17.png": "/static/media/desktop-17.5955b81e.png",
     "static/media/diagnosing-buttons-pills.png": "/static/media/diagnosing-buttons-pills.ea11b0b1.png",
     "static/media/diagnosing-reports-headers.png": "/static/media/diagnosing-reports-headers.f139bf62.png",
@@ -230,7 +232,7 @@
     "static/media/reddit-posts.png": "/static/media/reddit-posts.9e10a9b8.png",
     "static/media/research-inspo.png": "/static/media/research-inspo.38b3e8ca.png",
     "static/media/rose.png": "/static/media/rose.90912080.png",
-    "static/media/sdzoodesktopmain.png": "/static/media/sdzoodesktopmain.b9e5fad8.png",
+    "static/media/sdzoodesktopmain.jpg": "/static/media/sdzoodesktopmain.56f49102.jpg",
     "static/media/sea-bakery.png": "/static/media/sea-bakery.23c0fbac.png",
     "static/media/session-builder.png": "/static/media/session-builder.6e569bcb.png",
     "static/media/severance-1.png": "/static/media/severance-1.209516fd.png",
@@ -261,8 +263,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.b2cc3228.js",
-    "static/js/2.652c5a8d.chunk.js",
+    "static/js/2.dac076e0.chunk.js",
     "static/css/main.f202acaf.chunk.css",
-    "static/js/main.46e23be6.chunk.js"
+    "static/js/main.891211cb.chunk.js"
   ]
 }

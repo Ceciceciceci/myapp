@@ -1,23 +1,23 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "cb1f190164e301b28ff57c226f3e943b",
+    "revision": "a81393d30f1038c2e38a919946728c78",
     "url": "/index.html"
   },
   {
-    "revision": "4953e7b0e372cb56f430",
+    "revision": "0cb99d244cc32f42604a",
     "url": "/static/css/main.f202acaf.chunk.css"
   },
   {
-    "revision": "32f0a46b8df92ec49b1c",
-    "url": "/static/js/2.652c5a8d.chunk.js"
+    "revision": "068a75c4e40f4cc30c2f",
+    "url": "/static/js/2.dac076e0.chunk.js"
   },
   {
     "revision": "293ca5f62066dbe915316e84f5d1f239",
-    "url": "/static/js/2.652c5a8d.chunk.js.LICENSE.txt"
+    "url": "/static/js/2.dac076e0.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "4953e7b0e372cb56f430",
-    "url": "/static/js/main.46e23be6.chunk.js"
+    "revision": "0cb99d244cc32f42604a",
+    "url": "/static/js/main.891211cb.chunk.js"
   },
   {
     "revision": "740dd3b9cc3d84204ea7",
@@ -320,6 +320,10 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/static/media/crayon.f972274a.png"
   },
   {
+    "revision": "a74ae8b8640905bb713d153bfae404e6",
+    "url": "/static/media/custom-shaping-app.a74ae8b8.png"
+  },
+  {
     "revision": "ecc75eb317fdbb347fd9c5825dda9463",
     "url": "/static/media/daily-life-stickersheet.ecc75eb3.png"
   },
@@ -350,6 +354,10 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
     "revision": "25009d9b1d6d9d39466ee000e11022b2",
     "url": "/static/media/design-system-8.25009d9b.png"
+  },
+  {
+    "revision": "b8d066a42ad2a69219623286617086ff",
+    "url": "/static/media/design-system-main.b8d066a4.png"
   },
   {
     "revision": "5955b81e19ee88bb1f6132efb1f269c3",
@@ -900,8 +908,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/static/media/rose.90912080.png"
   },
   {
-    "revision": "b9e5fad8a36d3bf66954818debae53d1",
-    "url": "/static/media/sdzoodesktopmain.b9e5fad8.png"
+    "revision": "56f49102f916daed5e98e9abce943df1",
+    "url": "/static/media/sdzoodesktopmain.56f49102.jpg"
   },
   {
     "revision": "23c0fbacf631ceb8f2eadce07ba4b9e6",
