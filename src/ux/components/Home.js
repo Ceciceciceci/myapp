@@ -266,6 +266,8 @@ const MediaFrame = styled.div`
     display: block;
     object-fit: cover;
     object-position: center center;
+    /* Keep hit-testing on the frame so scale-on-hover doesn't flicker the cursor */
+    pointer-events: none;
     transform: ${({ $hovered }) => ($hovered ? 'scale(1.03)' : 'scale(1)')};
     transition: transform 0.45s ease;
   }

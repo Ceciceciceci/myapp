@@ -1,8 +1,5 @@
 import React from 'react';
 import bookletter from '../../images/bookletter.png';
-import stampbg from '../../images/stampbg.png';
-import stampflower from '../../images/stampflower.png';
-import stampstar from '../../images/stampstar.png';
 import sdzoodesktopmain from '../../images/sdzoodesktopmain.jpg';
 
 import styled from 'styled-components';
@@ -21,10 +18,6 @@ export default function CaseStudy(props) {
   const {theme} = props;
   return(
     <CasestudySection>
-      <div className="stamp">
-        <img src={stampbg} />
-        <img src={stampflower} />
-      </div>
       <div className="casestudy intro">
           <h1>San Diego Zoo Site Redesign</h1>
           <img src={sdzoodesktopmain} width='100%'/>

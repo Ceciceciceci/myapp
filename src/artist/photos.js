@@ -1,49 +1,7 @@
 /**
- * Original gallery top pins — keep lettered series first.
+ * Gallery photos loaded from image folders at build time.
+ * Files are ordered by their numeric names (1, 1-A, 1-B, 2, 5-A …).
  */
-const ORIGINAL_PINNED_GROUPS = [
-  ['A.jpg', /^a\.jpe?g$/i],
-  ['AA.jpg', /^aa\.jpe?g$/i],
-  ['AAA.png', /^aaa\.png$/i],
-  ['AAAA.png', /^aaaa\.png$/i],
-  ['B.jpg', /^b\.jpe?g$/i],
-];
-
-/**
- * Fanart-only top pins. In a 3-column masonry layout these become
- * the first image in each column.
- */
-const FANART_PINNED_GROUPS = [
-  [
-    'Illustration258 2.png',
-    /^illustration\s*258[\s_-]*2\.png$/i,
-  ],
-  [
-    'Illustration284 2.png',
-    'Illustration283 3.png',
-    '284 2.png',
-    '283 3.png',
-    /^illustration\s*284[\s_-]*2\.png$/i,
-    /^illustration\s*283[\s_-]*3\.png$/i,
-    /^284[\s_-]*2\.png$/i,
-    /^283[\s_-]*3\.png$/i,
-  ],
-  [
-    'Illustration260 2.png',
-    '260 2.png',
-    /^illustration\s*260[\s_-]*2\.png$/i,
-    /^260[\s_-]*2\.png$/i,
-  ],
-];
-
-/** Food art top pins. */
-const FOODART_PINNED_GROUPS = [
-  [
-    'sea-bakery.png',
-    'sea bakery.png',
-    /^sea[\s_-]*bakery\.png$/i,
-  ],
-];
 
 function baseName(path) {
   return String(path || '')
@@ -52,52 +10,64 @@ function baseName(path) {
     .pop();
 }
 
-function matchesPin(fileName, pin) {
-  const name = baseName(fileName);
-  if (pin instanceof RegExp) return pin.test(name);
-  return name.toLowerCase() === String(pin).toLowerCase();
+/** Parse "15-B.png" → { n: 15, suffix: "B" }; plain "15.png" → suffix "". */
+function parseSortKey(fileName) {
+  const stem = baseName(fileName).replace(/\.[^.]+$/, '');
+  const match = stem.match(/^(\d+)(?:-([A-Za-z]+))?$/i);
+  if (!match) {
+    return { n: Number.POSITIVE_INFINITY, suffix: stem.toUpperCase(), stem };
+  }
+  return {
+    n: Number.parseInt(match[1], 10),
+    suffix: match[2] ? match[2].toUpperCase() : '',
+    stem,
+  };
 }
 
-function pinIndex(fileName, pinnedGroups) {
-  if (!pinnedGroups?.length) return -1;
-  return pinnedGroups.findIndex((group) =>
-    group.some((pin) => matchesPin(fileName, pin)),
-  );
+function comparePhotoNames(a, b) {
+  const aKey = parseSortKey(a);
+  const bKey = parseSortKey(b);
+
+  if (aKey.n !== bKey.n) return aKey.n - bKey.n;
+
+  // Bare number (15) before lettered variants (15-B)
+  if (aKey.suffix !== bKey.suffix) {
+    if (!aKey.suffix) return -1;
+    if (!bKey.suffix) return 1;
+    return aKey.suffix.localeCompare(bKey.suffix);
+  }
+
+  return baseName(a).localeCompare(baseName(b), undefined, {
+    numeric: true,
+    sensitivity: 'base',
+  });
 }
 
-function loadFolderPhotos(context, pinnedGroups = null) {
+function titleFromFileName(fileName) {
+  return fileName
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .trim();
+}
+
+function loadFolderPhotos(context) {
   return context
     .keys()
     .filter((key) => /\.(png|jpe?g|webp|gif)$/i.test(key))
-    .sort((a, b) => {
-      const aName = baseName(a);
-      const bName = baseName(b);
-      const aPin = pinIndex(aName, pinnedGroups);
-      const bPin = pinIndex(bName, pinnedGroups);
-
-      if (aPin >= 0 && bPin >= 0) return aPin - bPin;
-      if (aPin >= 0) return -1;
-      if (bPin >= 0) return 1;
-
-      return aName.localeCompare(bName, undefined, {
-        numeric: true,
-        sensitivity: 'base',
-      });
-    })
+    .sort(comparePhotoNames)
     .map((key) => {
       const src = context(key);
-      const fileName = baseName(key).replace(/\.[^.]+$/, '');
-      const title = fileName
-        .replace(/\s+\d+$/i, '')
-        .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase());
+      const fileName = baseName(key);
+      const title = titleFromFileName(fileName);
 
       return {
         src,
         width: 1000,
         height: 1250,
         alt: title,
-        key: fileName,
+        key: fileName.replace(/\.[^.]+$/, ''),
+        title,
+        fileName,
       };
     });
 }
@@ -105,17 +75,14 @@ function loadFolderPhotos(context, pinnedGroups = null) {
 /* Populate each gallery from its image folder at build time. */
 export const originalPhotos = loadFolderPhotos(
   require.context('../images/original', false, /\.(png|jpe?g|webp|gif)$/i),
-  ORIGINAL_PINNED_GROUPS,
 );
 
 export const fanartPhotos = loadFolderPhotos(
   require.context('../images/fanart', false, /\.(png|jpe?g|webp|gif)$/i),
-  FANART_PINNED_GROUPS,
 );
 
 export const foodartPhotos = loadFolderPhotos(
   require.context('../images/foodart', false, /\.(png|jpe?g|webp|gif)$/i),
-  FOODART_PINNED_GROUPS,
 );
 
 export const galleryPhotos = {

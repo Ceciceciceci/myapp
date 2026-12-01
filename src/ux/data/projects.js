@@ -7,7 +7,7 @@ import sdzWireframes from '../../images/san-diego-zoo/wireframes.png';
 import sdzWireframes2 from '../../images/san-diego-zoo/wireframes-2.png';
 import sdzIteration1 from '../../images/san-diego-zoo/iteration-1.png';
 import flowchart from '../../images/flowchart.jpg';
-import storyboard from '../../images/storyboard.jpg';
+import storyboard from '../../images/san-diego-zoo/storyboard.jpg';
 import fxnctionHero from '../../images/fxnction/hero-product.png';
 import fxnctionWristGuards from '../../images/fxnction/wrist-guards-photo.png';
 import fxnctionShopify from '../../images/fxnction/shopify.png';
@@ -240,7 +240,7 @@ export const projects = [
           type: 'prose',
           title: 'Continue...',
           body:
-            'Goal: finish the migration by end of year. AI-assisted creation and testing has sped up refactoring, so apps pull from the library instead of copy-pasting one-off styles.',
+            'Goal: finish the migration by end of year. AI-assisted creation and testing has sped up refactoring, so apps pull from the library instead of copy pasting one off styles.',
         },
       ],
     },

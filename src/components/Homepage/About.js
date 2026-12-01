@@ -7,12 +7,10 @@ import whoshape from '../../images/svgs/whoshape.svg'
 import me3 from '../../images/me3.png';
 import imgbg from '../../images/svgs/imgbg.svg';
 import me4 from '../../images/me4.png';
-import me5 from '../../images/me5.png';
 import cloud from '../../images/svgs/cloud.svg';
 import daisy from '../../images/svgs/daisy.svg';
 import star from '../../images/svgs/star.svg';
 import daisy2 from '../../images/svgs/daisy2.svg';
-import breadbowlplant from '../../images/breadbowlplant.png';
 
 import speechbubblestemleft from '../../images/svgs/speechbubblestemleft.svg';
 import speechbubblestemright from '../../images/svgs/speechbubblestemright.svg';
@@ -174,9 +172,6 @@ export default function About(props) {
                     </div>
                     <img className="speechbubblestem left" src={speechbubblestemleft} />
                 </div>
-                <div className="img-group">
-                    <img src={me5} height={'320px'} />
-                </div>
                 <div className="tools">
                     <table>
                         <thead>
@@ -215,10 +210,6 @@ export default function About(props) {
                         </tbody>
                     </table>
                 </div>
-                <div className="food">
-                    <img src={breadbowlplant} height={'225px'} />
-                </div>
-                
             </div>
             <Footer />
         </section>
