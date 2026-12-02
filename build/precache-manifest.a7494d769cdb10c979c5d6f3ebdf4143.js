@@ -1,23 +1,23 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "cbf4d0089b7740e5d49784f71aa25b48",
+    "revision": "8f121aedc8d7e27c36ce674afd1e52c2",
     "url": "/index.html"
   },
   {
-    "revision": "7022e7d84c54e96a971c",
+    "revision": "607082503a3a0ba13a15",
     "url": "/static/css/main.f202acaf.chunk.css"
   },
   {
-    "revision": "6799b6e17e93897cd7a3",
-    "url": "/static/js/2.dae30bff.chunk.js"
+    "revision": "3a6fe31b6f503f87c750",
+    "url": "/static/js/2.451efa9b.chunk.js"
   },
   {
     "revision": "293ca5f62066dbe915316e84f5d1f239",
-    "url": "/static/js/2.dae30bff.chunk.js.LICENSE.txt"
+    "url": "/static/js/2.451efa9b.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "7022e7d84c54e96a971c",
-    "url": "/static/js/main.3f24ec40.chunk.js"
+    "revision": "607082503a3a0ba13a15",
+    "url": "/static/js/main.02db4a2a.chunk.js"
   },
   {
     "revision": "740dd3b9cc3d84204ea7",
@@ -644,6 +644,26 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/static/media/custom-shaping-app.a74ae8b8.png"
   },
   {
+    "revision": "3999d2ea47acea18bb7f7925c26aaa12",
+    "url": "/static/media/data-table-before-1.3999d2ea.png"
+  },
+  {
+    "revision": "63c5c0a61d1c95ab1b1a622f024b7a43",
+    "url": "/static/media/data-table-before-2.63c5c0a6.png"
+  },
+  {
+    "revision": "597e42194cf6619fc48c6524b6261e5a",
+    "url": "/static/media/data-table-before-3.597e4219.png"
+  },
+  {
+    "revision": "eefcb0f8e1f37cf32655107d27477107",
+    "url": "/static/media/data-table-new-bulk-editor.eefcb0f8.png"
+  },
+  {
+    "revision": "70ede099987b173e41824c581168eea3",
+    "url": "/static/media/data-table-new-product-sync.70ede099.png"
+  },
+  {
     "revision": "0e64c2cae0569d3695e3f8589e66aa8d",
     "url": "/static/media/data-table.0e64c2ca.png"
   },
@@ -838,6 +858,10 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
     "revision": "c3c4e2c6c5fc87c72f5a94181e8e7136",
     "url": "/static/media/icons.c3c4e2c6.png"
+  },
+  {
+    "revision": "662a4f1472618eb2eb3b507d7459741f",
+    "url": "/static/media/instagram.662a4f14.svg"
   },
   {
     "revision": "889bddcb3f4764170043d6d4f3dfef76",

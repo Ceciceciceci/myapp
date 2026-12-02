@@ -4,6 +4,7 @@ import styled, { keyframes } from 'styled-components';
 import heroArt from '../images/artist/ichee-cafe-hero.png';
 import displayLeft from '../images/artist/display-left.png';
 import displayRight from '../images/artist/display-right.png';
+import instagramIcon from '../images/svgs/instagram.svg';
 
 const pop = keyframes`
   0% {
@@ -297,6 +298,37 @@ const DisplayPill = styled.button`
   }
 `;
 
+const SocialFooter = styled.div`
+  flex: 1 0 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+`;
+
+const InstagramLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #1e2a4a;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  img {
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    opacity: 0.85;
+    outline: none;
+  }
+`;
+
 const WELCOME = ['w', 'e', 'l', 'c', 'o', 'm', 'e'];
 
 export default function ArtistHome() {
@@ -357,6 +389,16 @@ export default function ArtistHome() {
           </DisplayWrap>
         </Links>
       </Copy>
+      <SocialFooter>
+        <InstagramLink
+          href="https://instagram.com/ichiknees"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @ichiknees"
+        >
+          <img src={instagramIcon} alt="" />
+        </InstagramLink>
+      </SocialFooter>
     </Page>
   );
 }

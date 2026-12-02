@@ -29,6 +29,11 @@ import fmDsIcons from '../../images/future-motion-design-system/icons.png';
 import fmDsMessageBanner from '../../images/future-motion-design-system/message-banner.png';
 import fmDsLoadingStates from '../../images/future-motion-design-system/loading-states.png';
 import fmDsDataTable from '../../images/future-motion-design-system/data-table.png';
+import fmDsDataTableBefore1 from '../../images/future-motion-design-system/data-table-before-1.png';
+import fmDsDataTableBefore2 from '../../images/future-motion-design-system/data-table-before-2.png';
+import fmDsDataTableBefore3 from '../../images/future-motion-design-system/data-table-before-3.png';
+import fmDsDataTableNewProductSync from '../../images/future-motion-design-system/data-table-new-product-sync.png';
+import fmDsDataTableNewBulkEditor from '../../images/future-motion-design-system/data-table-new-bulk-editor.png';
 import fmDsStorybookColors from '../../images/future-motion-design-system/storybook-colors.png';
 import fmDsDiagnosing from '../../images/future-motion-design-system/diagnosing-buttons-pills.png';
 import fmDsDiagnosingRma from '../../images/future-motion-design-system/diagnosing-rma-headers.png';
@@ -222,7 +227,28 @@ export const projects = [
           img: fmDsDataTable,
           stackGap: '0.5rem',
           body:
-            "Designing this component was one of the hardest ones. If you'd like to talk to me more about this, schedule an interview with me or shoot an email!",
+            "Designing this component was one of the hardest ones.",
+          subsections: [
+            {
+              id: 'data-table-before',
+              layout: 'row',
+              imgs: [
+                fmDsDataTableBefore1,
+                fmDsDataTableBefore2,
+                fmDsDataTableBefore3,
+              ],
+              body: 'Some examples of tables before.',
+            },
+            {
+              id: 'data-table-new',
+              title: 'Screenshots of new table updates:',
+              imgs: [
+                fmDsDataTableNewProductSync,
+                fmDsDataTableNewBulkEditor,
+              ],
+              body: 'A lot of research went into making these data tables. I poured through many data table library solutions out there. There were a few that covered 90% of what the company wanted, but the styling wasn\'t worth the trouble overriding. It is generally bad practice to use lots of !important in styling code. A plus to making our own data table component is less reliance on any 3rd party library updates/remission. It\'s also rare to find one that has styling for showing what has changed in a cell as a precursor before making changes. All of these points make up what is the data table component today.',
+            },
+          ],
         },
         {
           id: 'final-stage',

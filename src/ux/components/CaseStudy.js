@@ -594,6 +594,18 @@ const SubMediaStack = styled.div`
   width: 100%;
 `;
 
+const SubMediaRow = styled.div`
+  display: grid;
+  grid-template-columns: repeat(${({ $count }) => $count || 2}, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+  width: 100%;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
 const SubMediaItem = styled.div`
   width: 100%;
   border-radius: 8px;
@@ -1133,6 +1145,17 @@ function CaseSection({ section }) {
                       minHeight="14rem"
                     />
                   </FullWidthMedia>
+                ) : hasImgs && imgs.length > 1 && sub.layout === 'row' ? (
+                  <SubMediaRow $count={imgs.length}>
+                    {imgs.map((src, i) => (
+                      <SubMediaItem key={src || i}>
+                        <LoadableImage
+                          src={src}
+                          alt={`${sub.title || ''} ${i + 1}`}
+                        />
+                      </SubMediaItem>
+                    ))}
+                  </SubMediaRow>
                 ) : hasImgs && imgs.length > 1 ? (
                   <SubMediaStack>
                     {imgs.map((src, i) => (
