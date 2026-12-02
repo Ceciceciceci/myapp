@@ -246,7 +246,7 @@ export const projects = [
                 fmDsDataTableNewProductSync,
                 fmDsDataTableNewBulkEditor,
               ],
-              body: 'A lot of research went into making these data tables. I poured through many data table library solutions out there. There were a few that covered 90% of what the company wanted, but the styling wasn\'t worth the trouble overriding. It is generally bad practice to use lots of !important in styling code. A plus to making our own data table component is less reliance on any 3rd party library updates/remission. It\'s also rare to find one that has styling for showing what has changed in a cell as a precursor before making changes. All of these points make up what is the data table component today.',
+              body: 'A lot of research went into making these data tables. I poured through many data table library solutions out there. There were a few that covered 90% of what the company wanted, but the styling wasn\'t worth the trouble overriding. It is generally bad practice to use lots of !important in styling code. A plus to making our own data table component is less reliance on any 3rd party library updates/deprecation. It\'s also rare to find one that has styling for showing what has changed in a cell as a precursor before making changes. All of these points make up what is the data table component today.',
             },
           ],
         },
