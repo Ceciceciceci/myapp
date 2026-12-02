@@ -1,17 +1,19 @@
 {
   "files": {
     "main.css": "/static/css/main.f202acaf.chunk.css",
-    "main.js": "/static/js/main.02db4a2a.chunk.js",
-    "main.js.map": "/static/js/main.02db4a2a.chunk.js.map",
-    "runtime-main.js": "/static/js/runtime-main.b2cc3228.js",
-    "runtime-main.js.map": "/static/js/runtime-main.b2cc3228.js.map",
-    "static/js/2.451efa9b.chunk.js": "/static/js/2.451efa9b.chunk.js",
-    "static/js/2.451efa9b.chunk.js.map": "/static/js/2.451efa9b.chunk.js.map",
+    "main.js": "/static/js/main.7e127ef9.chunk.js",
+    "main.js.map": "/static/js/main.7e127ef9.chunk.js.map",
+    "runtime-main.js": "/static/js/runtime-main.28c88854.js",
+    "runtime-main.js.map": "/static/js/runtime-main.28c88854.js.map",
+    "static/js/2.01ce2689.chunk.js": "/static/js/2.01ce2689.chunk.js",
+    "static/js/2.01ce2689.chunk.js.map": "/static/js/2.01ce2689.chunk.js.map",
+    "static/js/3.9e323b02.chunk.js": "/static/js/3.9e323b02.chunk.js",
+    "static/js/3.9e323b02.chunk.js.map": "/static/js/3.9e323b02.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.a7494d769cdb10c979c5d6f3ebdf4143.js": "/precache-manifest.a7494d769cdb10c979c5d6f3ebdf4143.js",
+    "precache-manifest.47cab0aaef904e19970e8dc6f7a9ff1f.js": "/precache-manifest.47cab0aaef904e19970e8dc6f7a9ff1f.js",
     "service-worker.js": "/service-worker.js",
     "static/css/main.f202acaf.chunk.css.map": "/static/css/main.f202acaf.chunk.css.map",
-    "static/js/2.451efa9b.chunk.js.LICENSE.txt": "/static/js/2.451efa9b.chunk.js.LICENSE.txt",
+    "static/js/2.01ce2689.chunk.js.LICENSE.txt": "/static/js/2.01ce2689.chunk.js.LICENSE.txt",
     "static/media/1-A.png": "/static/media/1-A.23c0fbac.png",
     "static/media/1-B.jpg": "/static/media/1-B.f767d1bf.jpg",
     "static/media/1.png": "/static/media/1.cc469299.png",
@@ -116,8 +118,8 @@
     "static/media/breado3.png": "/static/media/breado3.4f969ee6.png",
     "static/media/breado4.png": "/static/media/breado4.5ad1c7d2.png",
     "static/media/breado5.png": "/static/media/breado5.87c3bb36.png",
-    "static/media/breadobag.png": "/static/media/breadobag.817b91e3.png",
-    "static/media/breadobagref.png": "/static/media/breadobagref.45292750.png",
+    "static/media/breadobag.webp": "/static/media/breadobag.066a8f4d.webp",
+    "static/media/breadobagref.webp": "/static/media/breadobagref.893dd523.webp",
     "static/media/breadstamps.jpg": "/static/media/breadstamps.e7570cdd.jpg",
     "static/media/button-states.png": "/static/media/button-states.6b5e7447.png",
     "static/media/buttons.png": "/static/media/buttons.7b4a5a1a.png",
@@ -218,9 +220,9 @@
     "static/media/wrist-guards-photo.png": "/static/media/wrist-guards-photo.096a7b8e.png"
   },
   "entrypoints": [
-    "static/js/runtime-main.b2cc3228.js",
-    "static/js/2.451efa9b.chunk.js",
+    "static/js/runtime-main.28c88854.js",
+    "static/js/2.01ce2689.chunk.js",
     "static/css/main.f202acaf.chunk.css",
-    "static/js/main.02db4a2a.chunk.js"
+    "static/js/main.7e127ef9.chunk.js"
   ]
 }

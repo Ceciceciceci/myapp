@@ -1,27 +1,31 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "8f121aedc8d7e27c36ce674afd1e52c2",
+    "revision": "c53a53463c3c5daf48ea85c5a8651fc1",
     "url": "/index.html"
   },
   {
-    "revision": "607082503a3a0ba13a15",
+    "revision": "97643cd04f7d6dbea085",
     "url": "/static/css/main.f202acaf.chunk.css"
   },
   {
-    "revision": "3a6fe31b6f503f87c750",
-    "url": "/static/js/2.451efa9b.chunk.js"
+    "revision": "f44dbe3ef3bbf21bfb33",
+    "url": "/static/js/2.01ce2689.chunk.js"
   },
   {
     "revision": "293ca5f62066dbe915316e84f5d1f239",
-    "url": "/static/js/2.451efa9b.chunk.js.LICENSE.txt"
+    "url": "/static/js/2.01ce2689.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "607082503a3a0ba13a15",
-    "url": "/static/js/main.02db4a2a.chunk.js"
+    "revision": "520792d79d0392cee31b",
+    "url": "/static/js/3.9e323b02.chunk.js"
   },
   {
-    "revision": "740dd3b9cc3d84204ea7",
-    "url": "/static/js/runtime-main.b2cc3228.js"
+    "revision": "97643cd04f7d6dbea085",
+    "url": "/static/js/main.7e127ef9.chunk.js"
+  },
+  {
+    "revision": "c803e6c34bb2365143b6",
+    "url": "/static/js/runtime-main.28c88854.js"
   },
   {
     "revision": "23c0fbacf631ceb8f2eadce07ba4b9e6",
@@ -616,12 +620,12 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/static/media/breado5.87c3bb36.png"
   },
   {
-    "revision": "817b91e3222bc33bfce23c618156983b",
-    "url": "/static/media/breadobag.817b91e3.png"
+    "revision": "066a8f4dd43e35071ea6ab54f90c0e56",
+    "url": "/static/media/breadobag.066a8f4d.webp"
   },
   {
-    "revision": "4529275057eca748608b06a9c0ea036c",
-    "url": "/static/media/breadobagref.45292750.png"
+    "revision": "893dd52315f13f727334a6e28ed7e611",
+    "url": "/static/media/breadobagref.893dd523.webp"
   },
   {
     "revision": "e7570cddea842dd6a0910930c028136d",

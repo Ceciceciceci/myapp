@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { ContentFrame, PageMain } from '../styles';
 import { homeProjects } from '../data/homeProjects';
-import FloatingPlayground from './FloatingPlayground';
-import { LoadableImage, LoadableVideo } from './MediaLoader';
+import { LoadableImage, LoadableVideo, MediaSpinner } from './MediaLoader';
 import me1 from '../../images/me1.png';
 import me2 from '../../images/me2.png';
+
+/* Code-split so the canvas + its images don't compete with videos on load. */
+const FloatingPlayground = lazy(() => import('./FloatingPlayground'));
 
 const Page = styled(PageMain)`
   padding-bottom: 4rem;
@@ -337,6 +339,61 @@ function WorkMedia({ project, hovered, setHovered }) {
   return <div {...handlers}>{media}</div>;
 }
 
+const PlaygroundPlaceholder = styled.div`
+  position: relative;
+  margin: 4rem auto 0;
+  width: min(100%, 440px);
+  aspect-ratio: 754 / 927;
+  background: ${({ theme }) => theme.colors.placeholder};
+  border-radius: 10px;
+  overflow: hidden;
+`;
+
+function LazyPlayground() {
+  const wrapRef = useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const node = wrapRef.current;
+    if (!node || near) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [near]);
+
+  return (
+    <div ref={wrapRef}>
+      {near ? (
+        <Suspense
+          fallback={
+            <PlaygroundPlaceholder>
+              <MediaSpinner />
+            </PlaygroundPlaceholder>
+          }
+        >
+          <FloatingPlayground />
+        </Suspense>
+      ) : (
+        <PlaygroundPlaceholder>
+          <MediaSpinner />
+        </PlaygroundPlaceholder>
+      )}
+    </div>
+  );
+}
+
 function WorkCard({ project }) {
   const [hovered, setHovered] = useState(false);
   const layout = project.layout || 'half';
@@ -434,7 +491,7 @@ export default function UxHome() {
           ))}
         </WorkList>
 
-        <FloatingPlayground />
+        <LazyPlayground />
       </ContentFrame>
     </Page>
   );

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import bagImgSrc from '../../images/breadobag.png';
-import bagMaskSrc from '../../images/breadobagref.png';
+import { MediaSpinner } from './MediaLoader';
+import bagImgSrc from '../../images/breadobag.webp';
+import bagMaskSrc from '../../images/breadobagref.webp';
 import breado1 from '../../images/breado1.png';
 import breado2 from '../../images/breado2.png';
 import breado3 from '../../images/breado3.png';
@@ -31,6 +32,10 @@ const Stage = styled.section`
   aspect-ratio: ${BAG_ASPECT};
   touch-action: none;
   user-select: none;
+  background: ${({ $ready, theme }) =>
+    $ready ? 'transparent' : theme.colors.placeholder};
+  border-radius: 10px;
+  overflow: hidden;
 `;
 
 const Canvas = styled.canvas`
@@ -62,7 +67,7 @@ function loadImage(src) {
 }
 
 function isOrangePixel(r, g, b, a) {
-  // Include soft anti-aliased edge pixels from breadobagref.png
+  // Include soft anti-aliased edge pixels from breadobagref.webp
   if (a < 70) return false;
   // Skip white outline / bag plastic highlights
   if (r > 230 && g > 230 && b > 200) return false;
@@ -122,12 +127,20 @@ function maskBounds(inside, width, height) {
   return { inside, minX, minY, maxX, maxY, count };
 }
 
+const MASK_SCALE = 0.5;
+
 function buildMask(maskImg) {
   const canvas = document.createElement('canvas');
-  canvas.width = maskImg.naturalWidth || maskImg.width;
-  canvas.height = maskImg.naturalHeight || maskImg.height;
+  canvas.width = Math.max(
+    1,
+    Math.round((maskImg.naturalWidth || maskImg.width) * MASK_SCALE),
+  );
+  canvas.height = Math.max(
+    1,
+    Math.round((maskImg.naturalHeight || maskImg.height) * MASK_SCALE),
+  );
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(maskImg, 0, 0);
+  ctx.drawImage(maskImg, 0, 0, canvas.width, canvas.height);
   const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const base = new Uint8Array(width * height);
 
@@ -283,6 +296,7 @@ function containRect(stageW, stageH, imgW, imgH) {
 }
 
 export default function FloatingPlayground() {
+  const [ready, setReady] = useState(false);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
   const breadosRef = useRef([]);
@@ -302,6 +316,8 @@ export default function FloatingPlayground() {
     let resizeTimer = null;
     let onPointer = null;
     let onLeave = null;
+    let visibilityObserver = null;
+    let isVisible = true;
 
     const setup = async () => {
       const [maskImg, ...breadoImgs] = await Promise.all([
@@ -315,7 +331,7 @@ export default function FloatingPlayground() {
 
       const layoutPlayground = () => {
         const rect = stage.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.floor(rect.width * dpr);
         canvas.height = Math.floor(rect.height * dpr);
         canvas.style.width = `${rect.width}px`;
@@ -349,6 +365,7 @@ export default function FloatingPlayground() {
       };
 
       layoutPlayground();
+      setReady(true);
       window.addEventListener('resize', onResize);
 
       onPointer = (event) => {
@@ -376,6 +393,10 @@ export default function FloatingPlayground() {
       stage.addEventListener('touchend', onLeave);
 
       const tick = () => {
+        if (!isVisible) {
+          rafRef.current = 0;
+          return;
+        }
         const mask = maskRef.current;
         if (!mask) {
           rafRef.current = requestAnimationFrame(tick);
@@ -422,13 +443,32 @@ export default function FloatingPlayground() {
       };
 
       rafRef.current = requestAnimationFrame(tick);
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        visibilityObserver = new IntersectionObserver(
+          ([entry]) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !rafRef.current) {
+              rafRef.current = requestAnimationFrame(tick);
+            } else if (!isVisible && rafRef.current) {
+              cancelAnimationFrame(rafRef.current);
+              rafRef.current = 0;
+            }
+          },
+          { rootMargin: '100px 0px' },
+        );
+        visibilityObserver.observe(stage);
+      }
     };
 
-    setup();
+    setup().catch(() => {
+      if (!cancelled) setReady(true);
+    });
 
     return () => {
       cancelled = true;
       cancelAnimationFrame(rafRef.current);
+      if (visibilityObserver) visibilityObserver.disconnect();
       if (resizeTimer) window.clearTimeout(resizeTimer);
       if (onResize) window.removeEventListener('resize', onResize);
       if (onPointer) {
@@ -444,9 +484,10 @@ export default function FloatingPlayground() {
   }, []);
 
   return (
-    <Stage ref={stageRef} aria-label="Interactive bread bag">
+    <Stage ref={stageRef} $ready={ready} aria-label="Interactive bread bag">
       <Canvas ref={canvasRef} />
       <Bag src={bagImgSrc} alt="" />
+      {!ready ? <MediaSpinner /> : null}
     </Stage>
   );
 }
